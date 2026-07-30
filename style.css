@@ -1,0 +1,207 @@
+  :root{
+    --bg: #F7F7F5;
+    --paper: #FFFFFF;
+    --ink: #1C2430;
+    --ink-soft: #5B6472;
+    --line: #E3E3DE;
+    --accent: #14746F;
+    --accent-soft: #E7F1F0;
+    --danger: #B5502F;
+    --danger-soft: #FBE4E0;
+    --radius: 10px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .painel{
+    width: 100%;
+    max-width: 920px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 48px 56px;
+  }
+
+  header{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+  }
+
+  header h1{
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  header span{
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-family: "IBM Plex Mono", monospace;
+  }
+
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 8px;
+  }
+
+  .bloco h2{
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-soft);
+  }
+
+  .campo{ margin-bottom: 16px; }
+
+  .campo label{
+    display: block;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  .campo input[type="number"]{
+    width: 100%;
+    padding: 10px 12px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color .15s, background .15s;
+  }
+
+  .campo input[type="number"]:focus{
+    border-color: var(--accent);
+    background: var(--paper);
+  }
+
+  .campo input[type="number"]::placeholder{
+    color: #A6ADB6;
+  }
+
+  .beneficio{
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .beneficio label{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .beneficio input[type="checkbox"]{
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .acoes{
+    display: flex;
+    justify-content: center;
+    margin: 40px 0 8px;
+  }
+
+  button{
+    padding: 13px 40px;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: #FFFFFF;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+
+  button:hover{ background: #0F5B57; }
+
+  /* Recibo de resultado */
+  .recibo{
+    display: none;
+    margin-top: 32px;
+    border-top: 2px dashed var(--line);
+    padding-top: 28px;
+  }
+
+  .recibo.visivel{ display: block; }
+
+  .recibo h3{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  .linha{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 7px 0;
+    font-size: 15px;
+  }
+
+  .linha .rotulo{ color: var(--ink-soft); }
+
+  .linha .valor{
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 500;
+  }
+
+  .linha.desconto .valor{ color: var(--danger); }
+
+  .linha.total{
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .linha.total .rotulo{
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .linha.total .valor{
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  @media (max-width: 720px){
+    .painel{ padding: 32px 24px; }
+    .grid{ grid-template-columns: 1fr; gap: 28px; }
+    header{ flex-direction: column; align-items: flex-start; gap: 6px; }
+  }

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcular Comissão</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="painel">
+  <header>
+    <h1>Calcular Comissão</h1>
+    <span>Base de desconto: R$ 1.760,00</span>
+  </header>
+
+  <div class="grid">
+    <div class="bloco">
+      <h2>Ético</h2>
+      <div class="campo">
+        <label for="valMetaEtico">Meta</label>
+        <input type="number" id="valMetaEtico" placeholder="Digite a meta">
+      </div>
+      <div class="campo">
+        <label for="valVendEtico">Valor vendido</label>
+        <input type="number" id="valVendEtico" placeholder="Digite o valor vendido">
+      </div>
+    </div>
+
+    <div class="bloco">
+      <h2>Genérico</h2>
+      <div class="campo">
+        <label for="valMetaGen">Meta</label>
+        <input type="number" id="valMetaGen" placeholder="Digite a meta">
+      </div>
+      <div class="campo">
+        <label for="valVendGen">Valor vendido</label>
+        <input type="number" id="valVendGen" placeholder="Digite o valor vendido">
+      </div>
+    </div>
+
+    <div class="bloco">
+      <h2>Campanha</h2>
+      <div class="campo">
+        <label for="metaCamp">Meta</label>
+        <input type="number" id="metaCamp" placeholder="Digite a meta">
+      </div>
+      <div class="campo">
+        <label for="qtdCamp">Quantidade vendida</label>
+        <input type="number" id="qtdCamp" placeholder="Digite a quantidade vendida">
+      </div>
+    </div>
+  </div>
+
+  <div class="beneficio">
+    <label>
+      <input type="checkbox" id="valeTransporte">
+      Vale Transporte
+    </label>
+  </div>
+
+  <div class="acoes">
+    <button onclick="calcularTudo()">Calcular</button>
+  </div>
+
+  <div class="recibo" id="recibo">
+    <h3>Resultado</h3>
+    <div class="linha"><span class="rotulo">Comissão Ético</span><span class="valor" id="rEtico">R$ 0,00</span></div>
+    <div class="linha"><span class="rotulo">Comissão Genérico</span><span class="valor" id="rGen">R$ 0,00</span></div>
+    <div class="linha"><span class="rotulo">Comissão Campanha</span><span class="valor" id="rCamp">R$ 0,00</span></div>
+    <div class="linha"><span class="rotulo">Total de comissões</span><span class="valor" id="rSoma">R$ 0,00</span></div>
+    <div class="linha desconto"><span class="rotulo">INSS (7,5%)</span><span class="valor" id="rInss">- R$ 0,00</span></div>
+    <div class="linha desconto" id="linhaVT"><span class="rotulo">Vale-transporte (6%)</span><span class="valor" id="rVT">- R$ 0,00</span></div>
+    <div class="linha total"><span class="rotulo">Total líquido</span><span class="valor" id="rTotal">R$ 0,00</span></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
